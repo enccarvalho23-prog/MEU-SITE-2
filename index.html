@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlyerStore — Templates PSD Profissionais</title>
+<meta name="description" content="Baixe flyers PSD profissionais para festas, bares, shows e muito mais. Templates editáveis de alta qualidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --red:#E50914;--red2:#B81D24;--red3:#ff1f2e;
+    --black:#141414;--dark:#181818;--dark2:#1f1f1f;--dark3:#252525;
+    --gray:#444;--gray2:#888;--light:#bbb;--white:#e5e5e5;
+    --green:#1db954;
+    --font-title:'Bebas Neue',sans-serif;
+    --font:'Barlow',sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--white);font-family:var(--font);overflow-x:hidden;min-height:100vh}
+  a{text-decoration:none;color:inherit;cursor:pointer}
+  button{font-family:var(--font);cursor:pointer}
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:6px;height:4px}
+  ::-webkit-scrollbar-track{background:var(--dark)}
+  ::-webkit-scrollbar-thumb{background:var(--gray);border-radius:3px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--red)}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:0 4%;height:68px;background:#000;position:sticky;top:0;z-index:200;border-bottom:1px solid #1a1a1a}
+  .logo{font-family:var(--font-title);font-size:28px;color:var(--red);letter-spacing:1px;font-style:italic;user-select:none}
+  .nav-links{display:flex;gap:24px}
+  .nav-link{font-size:13px;font-weight:600;color:var(--gray2);letter-spacing:.5px;transition:.15s;text-transform:uppercase}
+  .nav-link:hover,.nav-link.active{color:var(--white)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .nav-search{background:none;border:none;color:var(--gray2);font-size:18px;padding:6px;transition:.15s}
+  .nav-search:hover{color:var(--white)}
+  .nbtn{padding:8px 18px;font-size:13px;font-weight:700;border-radius:4px;border:none;transition:.15s;letter-spacing:.5px;text-transform:uppercase}
+  .nbtn-in{background:transparent;color:var(--white);border:1px solid #555}
+  .nbtn-in:hover{background:#222;border-color:#888}
+  .nbtn-up{background:var(--red);color:#fff}
+  .nbtn-up:hover{background:var(--red2)}
+
+  /* HERO */
+  .hero{position:relative;height:560px;overflow:hidden;display:flex;align-items:flex-end;padding:0 4% 64px}
+  .hero-bg{position:absolute;inset:0;display:flex}
+  .hero-panel{flex:1;display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:80px;letter-spacing:4px;opacity:.14;color:#fff}
+  .hero-gradient-left{position:absolute;left:0;top:0;bottom:0;width:60%;background:linear-gradient(to right,#0d0d0d 25%,transparent)}
+  .hero-gradient-bottom{position:absolute;bottom:0;left:0;right:0;height:220px;background:linear-gradient(to top,var(--black),transparent)}
+  .hero-gradient-top{position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(to bottom,rgba(0,0,0,.5),transparent)}
+  .hero-content{position:relative;z-index:2;max-width:520px}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px}
+  .hero-n-badge{background:var(--red);color:#fff;font-family:var(--font-title);font-size:22px;padding:2px 10px;border-radius:3px;line-height:1.2}
+  .hero-series{font-size:12px;font-weight:700;letter-spacing:3px;color:#ccc;text-transform:uppercase}
+  .hero-title{font-family:var(--font-title);font-size:clamp(52px,6vw,78px);line-height:.95;letter-spacing:2px;margin-bottom:14px;text-shadow:2px 3px 12px rgba(0,0,0,.9)}
+  .hero-title span{color:var(--red)}
+  .hero-meta{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .hero-price-tag{font-size:18px;font-weight:900;color:var(--red)}
+  .hero-tag{background:#333;color:#bbb;font-size:11px;font-weight:700;padding:3px 10px;border-radius:3px;letter-spacing:1px;text-transform:uppercase}
+  .hero-desc{font-size:15px;color:#ccc;line-height:1.55;margin-bottom:24px;text-shadow:1px 1px 6px rgba(0,0,0,.9);max-width:440px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hbtn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;font-size:15px;font-weight:700;border-radius:4px;border:none;transition:.15s;letter-spacing:.5px}
+  .hbtn-play{background:var(--red);color:#fff}
+  .hbtn-play:hover{background:var(--red2);transform:scale(1.02)}
+  .hbtn-more{background:rgba(100,100,100,.5);color:#fff;border:1px solid rgba(255,255,255,.2)}
+  .hbtn-more:hover{background:rgba(100,100,100,.7)}
+
+  /* NOTIFICATION */
+  .notif-bar{position:sticky;top:68px;z-index:150;padding:0 4%;transition:.3s}
+  .notif{padding:11px 16px;border-radius:0 0 6px 6px;font-size:14px;font-weight:600;display:none;align-items:center;gap:10px;max-width:500px}
+  .notif.show{display:flex}
+  .notif.err{background:#2a0a0a;border:1px solid var(--red);border-top:none;color:#ff8888}
+  .notif.ok{background:#0a1f10;border:1px solid var(--green);border-top:none;color:var(--green)}
+
+  /* ROWS */
+  .section{padding:0 0 20px}
+  .row-wrap{padding:0 4%;margin-bottom:36px}
+  .row-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .row-title{font-size:20px;font-weight:700;color:var(--white)}
+  .row-see-all{font-size:13px;font-weight:600;color:var(--red);letter-spacing:.5px;cursor:pointer;transition:.15s;text-transform:uppercase}
+  .row-see-all:hover{color:#ff4444}
+  .scroll-outer{overflow-x:auto;overflow-y:visible;scrollbar-width:none;padding-bottom:12px;margin:0 -4%;padding-left:4%;padding-right:4%}
+  .scroll-outer::-webkit-scrollbar{display:none}
+  .cards-track{display:flex;gap:8px;width:max-content}
+
+  /* CARDS */
+  .card{width:168px;flex-shrink:0;position:relative;cursor:pointer;border-radius:4px;transition:transform .25s,z-index 0s .25s}
+  .card:hover{transform:scale(1.3);z-index:20;transition:transform .25s .1s}
+  .card-thumb{width:168px;height:252px;border-radius:4px;overflow:hidden;position:relative}
+  .card-art{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:20px;letter-spacing:3px;color:rgba(255,255,255,.25);text-align:center;padding:12px;line-height:1.2}
+  .card-pill{position:absolute;top:7px;left:7px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:1px;text-transform:uppercase}
+  .card-pill.psd{background:var(--red);color:#fff}
+  .card-pill.free{background:var(--green);color:#fff}
+  .card-info-hover{position:absolute;left:0;right:0;background:#1a1a1a;border-radius:0 0 6px 6px;padding:12px 10px;opacity:0;pointer-events:none;transition:opacity .15s .05s;box-shadow:0 12px 28px rgba(0,0,0,.9);border:1px solid #2a2a2a;border-top:none}
+  .card:hover .card-info-hover{opacity:1;pointer-events:auto}
+  .card-hname{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-hcat{font-size:11px;color:var(--gray2);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+  .card-hprice{font-size:17px;font-weight:900;margin-bottom:8px}
+  .card-hprice.paid{color:var(--red)}
+  .card-hprice.free{color:var(--green)}
+  .card-hbtns{display:flex;gap:6px}
+  .chbtn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:2px solid #666;background:transparent;color:#fff;transition:.15s}
+  .chbtn:hover{border-color:#fff}
+  .chbtn.dl{background:var(--red);border-color:var(--red)}
+  .chbtn.dl:hover{background:var(--red2);border-color:var(--red2)}
+  .chbtn.free-dl{background:var(--green);border-color:var(--green)}
+  .chbtn.free-dl:hover{background:#159c3e;border-color:#159c3e}
+
+  /* PROMO BANNER */
+  .promo-banner{margin:0 4% 40px;border-radius:8px;background:var(--dark2);border:1px solid #2e2e2e;overflow:hidden;display:flex;min-height:150px}
+  .pb-left{flex:1;padding:24px 28px;display:flex;flex-direction:column;justify-content:center}
+  .pb-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:8px}
+  .pb-title{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px;line-height:1.1}
+  .pb-sub{font-size:13px;color:var(--gray2);margin-bottom:16px;line-height:1.5}
+  .pb-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;background:var(--red);color:#fff;font-size:13px;font-weight:700;border:none;border-radius:4px;transition:.15s;text-transform:uppercase;letter-spacing:.5px;width:fit-content}
+  .pb-btn:hover{background:var(--red2)}
+  .pb-right{width:220px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:12px;align-content:center}
+  .pb-mini{border-radius:3px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:12px;color:rgba(255,255,255,.2);letter-spacing:1px}
+
+  /* PLANS */
+  .plans-section{padding:0 4% 40px}
+  .plans-title{font-size:20px;font-weight:700;margin-bottom:20px;color:#fff}
+  .plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .plan{background:var(--dark2);border:1px solid #2e2e2e;border-radius:8px;padding:24px;text-align:center;position:relative;transition:.2s}
+  .plan:hover{border-color:#444}
+  .plan.hot{border-color:var(--red)}
+  .plan.hot:hover{border-color:var(--red3)}
+  .plan-pop{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:3px 14px;border-radius:10px;letter-spacing:1.5px;white-space:nowrap;text-transform:uppercase}
+  .plan-label{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray2);margin-bottom:10px}
+  .plan-price{font-family:var(--font-title);font-size:52px;color:#fff;line-height:1;letter-spacing:-1px}
+  .plan-price.red{color:var(--red)}
+  .plan-period{font-size:12px;color:var(--gray2);margin:6px 0 18px;line-height:1.4}
+  .plan-divider{border:none;border-top:1px solid #2e2e2e;margin-bottom:16px}
+  .plan-features{list-style:none;text-align:left;margin-bottom:20px;display:flex;flex-direction:column;gap:8px}
+  .plan-features li{font-size:13px;color:#bbb;padding-left:20px;position:relative;line-height:1.4}
+  .plan-features li::before{content:'';position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .plan-features li.on{color:#fff}
+  .plan-features li.off{color:#444}
+  .plan-features li.off::before{background:#333}
+  .plan-cta{width:100%;padding:12px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:none;border-radius:4px;transition:.15s}
+  .plan-cta.solid{background:var(--red);color:#fff}
+  .plan-cta.solid:hover{background:var(--red2)}
+  .plan-cta.ghost{background:transparent;border:1px solid #444;color:#bbb}
+  .plan-cta.ghost:hover{border-color:#888;color:#fff;background:transparent}
+
+  /* MODAL */
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:500;align-items:center;justify-content:center;padding:16px}
+  .overlay.open{display:flex}
+  .modal{background:#181818;border-radius:8px;max-width:800px;width:100%;max-height:92vh;overflow-y:auto;border:1px solid #2e2e2e;position:relative}
+  .modal-hero{height:280px;position:relative;display:flex;align-items:flex-end;padding:0 28px 28px;flex-shrink:0}
+  .modal-hero-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:52px;letter-spacing:5px;color:rgba(255,255,255,.14)}
+  .modal-hero-fade{position:absolute;bottom:0;left:0;right:0;height:160px;background:linear-gradient(to top,#181818,transparent)}
+  .modal-close-btn{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.7);border:2px solid #666;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;z-index:2;transition:.15s}
+  .modal-close-btn:hover{border-color:#fff;background:rgba(0,0,0,.9)}
+  .modal-title-hero{position:relative;z-index:2;font-family:var(--font-title);font-size:clamp(28px,4vw,44px);line-height:1;letter-spacing:2px}
+  .modal-body{padding:0 28px 28px}
+  .modal-top-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .modal-big-price{font-size:30px;font-weight:900}
+  .modal-big-price.paid{color:var(--red)}
+  .modal-big-price.free{color:var(--green)}
+  .mtag{background:#2a2a2a;color:#aaa;font-size:11px;font-weight:700;padding:4px 10px;border-radius:3px;letter-spacing:1px;text-transform:uppercase}
+  .modal-desc{font-size:14px;color:#bbb;line-height:1.65;margin-bottom:20px}
+  .modal-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:22px}
+  .mspec{background:#212121;padding:11px 14px;border-radius:4px;border:1px solid #2e2e2e}
+  .mspec-label{font-size:11px;color:var(--gray2);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+  .mspec-val{font-size:14px;font-weight:700;color:#fff}
+  .modal-dl{width:100%;padding:15px;background:var(--red);color:#fff;font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;border-radius:5px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;transition:.15s}
+  .modal-dl:hover{background:var(--red2)}
+  .modal-dl.free-dl{background:var(--green)}
+  .modal-dl.free-dl:hover{background:#159c3e}
+  .modal-secondary{display:flex;gap:10px}
+  .modal-sec-btn{flex:1;padding:12px;background:transparent;border:1px solid #444;color:#bbb;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:4px;transition:.15s}
+  .modal-sec-btn:hover{border-color:#888;color:#fff;background:#252525}
+
+  /* AUTH */
+  .auth-box{background:#141414;border:1px solid #2e2e2e;border-radius:8px;max-width:400px;width:100%;padding:36px}
+  .auth-logo{font-family:var(--font-title);font-size:24px;color:var(--red);font-style:italic;margin-bottom:28px}
+  .auth-tabs{display:flex;border-bottom:1px solid #2e2e2e;margin-bottom:24px}
+  .atab{flex:1;padding:10px;background:none;border:none;color:#666;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.2s}
+  .atab.on{color:var(--red);border-bottom-color:var(--red)}
+  .aform{display:none;flex-direction:column;gap:14px}
+  .aform.on{display:flex}
+  .aform label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray2);margin-bottom:-8px}
+  .aform input{padding:12px 14px;background:#252525;border:1px solid #333;color:#fff;font-size:14px;font-family:var(--font);border-radius:4px;width:100%;transition:.2s}
+  .aform input:focus{outline:none;border-color:var(--red);background:#2a2a2a}
+  .aform input::placeholder{color:#555}
+  .aform-submit{padding:14px;background:var(--red);color:#fff;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:none;border-radius:4px;margin-top:4px;transition:.15s}
+  .aform-submit:hover{background:var(--red2)}
+  .aform-foot{font-size:12px;color:#555;text-align:center;line-height:1.5}
+  .aform-foot a{color:#888;text-decoration:underline;cursor:pointer}
+
+  /* FOOTER */
+  footer{background:#000;border-top:1px solid #1a1a1a;padding:40px 4% 24px;margin-top:20px}
+  .foot-logo{font-family:var(--font-title);font-size:22px;color:var(--red);font-style:italic;margin-bottom:24px}
+  .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-bottom:28px}
+  .foot-col h5{font-size:12px;font-weight:700;letter-spacing:1.5px;color:#ccc;text-transform:uppercase;margin-bottom:14px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .foot-col li a{font-size:13px;color:#555;transition:.15s}
+  .foot-col li a:hover{color:#bbb}
+  .foot-bottom{border-top:1px solid #1a1a1a;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .foot-copy{font-size:12px;color:#333}
+  .foot-pay{display:flex;gap:8px;align-items:center}
+  .fpill{background:#1a1a1a;border:1px solid #2e2e2e;color:#555;font-size:11px;font-weight:700;padding:3px 10px;border-radius:3px;letter-spacing:1px;text-transform:uppercase}
+
+  /* RESPONSIVE */
+  @media(max-width:700px){
+    .nav-links{display:none}
+    .hero{height:460px;padding-bottom:48px}
+    .hero-title{font-size:52px}
+    .pb-right{display:none}
+    .modal-hero{height:200px}
+    .modal-body{padding:0 16px 20px}
+    .modal-hero{padding:0 16px 20px}
+    .auth-box{padding:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">FLYERSTORE</div>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="filterSection('all')">Início</a>
+    <a class="nav-link" onclick="filterSection('festa')">Festas</a>
+    <a class="nav-link" onclick="filterSection('bar')">Bares</a>
+    <a class="nav-link" onclick="filterSection('show')">Shows</a>
+    <a class="nav-link" onclick="filterSection('gospel')">Gospel</a>
+  </div>
+  <div class="nav-right">
+    <button class="nbtn nbtn-in" onclick="openAuth('login')">Entrar</button>
+    <button class="nbtn nbtn-up" onclick="openAuth('reg')">Assinar</button>
+  </div>
+</nav>
+
+<!-- NOTIF -->
+<div class="notif-bar">
+  <div class="notif" id="notif"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-gradient-left"></div>
+  <div class="hero-gradient-bottom"></div>
+  <div class="hero-gradient-top"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-n-badge">N</span>
+      <span class="hero-series">Destaque da Semana</span>
+    </div>
+    <div class="hero-title">NIGHT<br><span>FEVER</span></div>
+    <div class="hero-meta">
+      <span class="hero-price-tag">R$12</span>
+      <span class="hero-tag">PSD</span>
+      <span class="hero-tag">300 DPI</span>
+      <span class="hero-tag">Festa</span>
+    </div>
+    <div class="hero-desc">Template premium para festas noturnas. Fundo escuro com efeitos de luz, camadas organizadas e tipografia impactante — 100% editável no Photoshop.</div>
+    <div class="hero-actions">
+      <button class="hbtn hbtn-play" onclick="openCard(1)">&#9654; Baixar PSD</button>
+      <button class="hbtn hbtn-more" onclick="openCard(1)">&#9432; Mais detalhes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ROWS -->
+<div class="section" id="catalogSection">
+  <div class="row-wrap" id="rowLatest">
+    <div class="row-header">
+      <span class="row-title">Lançamentos</span>
+      <span class="row-see-all" onclick="showAll()">Ver tudo</span>
+    </div>
+    <div class="scroll-outer"><div class="cards-track" id="trackLatest"></div></div>
+  </div>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner">
+    <div class="pb-left">
+      <div class="pb-eyebrow">Plano PRO</div>
+      <div class="pb-title">Downloads ilimitados<br>por R$29/mês</div>
+      <div class="pb-sub">Acesse todos os flyers PSD sem limite.<br>Novos designs toda semana.</div>
+      <button class="pb-btn" onclick="openAuth('reg')">&#9654; Assinar agora</button>
+    </div>
+    <div class="pb-right" id="pbMinis"></div>
+  </div>
+
+  <div class="row-wrap" id="rowFestas">
+    <div class="row-header">
+      <span class="row-title">Festas &amp; Baladas</span>
+      <span class="row-see-all" onclick="filterSection('festa')">Ver tudo</span>
+    </div>
+    <div class="scroll-outer"><div class="cards-track" id="trackFestas"></div></div>
+  </div>
+
+  <div class="row-wrap" id="rowFree">
+    <div class="row-header">
+      <span class="row-title" style="color:var(--green)">Gratuitos</span>
+      <span class="row-see-all" style="color:var(--green)" onclick="filterSection('free')">Ver tudo</span>
+    </div>
+    <div class="scroll-outer"><div class="cards-track" id="trackFree"></div></div>
+  </div>
+
+  <div class="row-wrap" id="rowShows">
+    <div class="row-header">
+      <span class="row-title">Shows &amp; Eventos</span>
+      <span class="row-see-all" onclick="filterSection('show')">Ver tudo</span>
+    </div>
+    <div class="scroll-outer"><div class="cards-track" id="trackShows"></div></div>
+  </div>
+
+  <div class="row-wrap" id="rowBars">
+    <div class="row-header">
+      <span class="row-title">Bares &amp; Botecos</span>
+      <span class="row-see-all" onclick="filterSection('bar')">Ver tudo</span>
+    </div>
+    <div class="scroll-outer"><div class="cards-track" id="trackBars"></div></div>
+  </div>
+</div>
+
+<!-- PLANS -->
+<div class="plans-section">
+  <div class="plans-title">Escolha seu Plano</div>
+  <div class="plans-grid">
+    <div class="plan">
+      <div class="plan-label">Free</div>
+      <div class="plan-price">R$0</div>
+      <div class="plan-period">para sempre · sem cartão</div>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li class="on">5 downloads por mês</li>
+        <li class="on">Flyers básicos</li>
+        <li class="off">Acesso ao catálogo PRO</li>
+        <li class="off">Novidades semanais</li>
+        <li class="off">Suporte prioritário</li>
+      </ul>
+      <button class="plan-cta ghost" onclick="openAuth('reg')">Começar grátis</button>
+    </div>
+    <div class="plan hot">
+      <div class="plan-pop">MAIS POPULAR</div>
+      <div class="plan-label">Pro</div>
+      <div class="plan-price red">R$29</div>
+      <div class="plan-period">/mês · cancele quando quiser</div>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li class="on">Downloads ilimitados</li>
+        <li class="on">Todos os flyers PSD</li>
+        <li class="on">Novos designs semanais</li>
+        <li class="on">Fontes e assets inclusos</li>
+        <li class="on">Suporte prioritário</li>
+      </ul>
+      <button class="plan-cta solid" onclick="openAuth('reg')">Assinar agora</button>
+    </div>
+    <div class="plan">
+      <div class="plan-label">Anual</div>
+      <div class="plan-price">R$199</div>
+      <div class="plan-period">/ano · economize 43%</div>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li class="on">Tudo do PRO</li>
+        <li class="on">Pack de fontes exclusivo</li>
+        <li class="on">1 pedido personalizado</li>
+        <li class="on">WhatsApp direto</li>
+        <li class="on">Acesso vitalício ao pack</li>
+      </ul>
+      <button class="plan-cta solid" onclick="openAuth('reg')">Assinar anual</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">FLYERSTORE</div>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h5>Catálogo</h5>
+      <ul>
+        <li><a>Festas &amp; Baladas</a></li>
+        <li><a>Bares &amp; Botecos</a></li>
+        <li><a>Shows &amp; Eventos</a></li>
+        <li><a>Gospel &amp; Igreja</a></li>
+        <li><a>Promoções</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Conta</h5>
+      <ul>
+        <li><a>Minha Conta</a></li>
+        <li><a>Meus Downloads</a></li>
+        <li><a>Histórico</a></li>
+        <li><a>Faturamento</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Suporte</h5>
+      <ul>
+        <li><a>Central de Ajuda</a></li>
+        <li><a>WhatsApp</a></li>
+        <li><a>Política de Reembolso</a></li>
+        <li><a>Termos de Uso</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Sobre</h5>
+      <ul>
+        <li><a>Quem somos</a></li>
+        <li><a>Afiliados</a></li>
+        <li><a>Seja um designer</a></li>
+        <li><a>Blog</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span class="foot-copy">© 2025 FlyerStore · Manaus, AM · Todos os direitos reservados</span>
+    <div class="foot-pay">
+      <span class="fpill">PIX</span>
+      <span class="fpill">Cartão</span>
+      <span class="fpill">Boleto</span>
+      <span class="fpill">SSL</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLYER MODAL -->
+<div class="overlay" id="cardOverlay" onclick="closeOverlay(event,'cardOverlay')">
+  <div class="modal">
+    <div class="modal-hero" id="mHero">
+      <div class="modal-hero-art" id="mArt"></div>
+      <div class="modal-hero-fade"></div>
+      <button class="modal-close-btn" onclick="document.getElementById('cardOverlay').classList.remove('open')">&#x2715;</button>
+      <div class="modal-title-hero" id="mTitle" style="position:relative;z-index:2"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-top-row">
+        <span class="modal-big-price" id="mPrice"></span>
+        <span class="mtag" id="mCat"></span>
+        <span class="mtag">PSD</span>
+        <span class="mtag">300 DPI</span>
+        <span class="mtag">CMYK</span>
+      </div>
+      <div class="modal-desc" id="mDesc"></div>
+      <div class="modal-specs">
+        <div class="mspec"><div class="mspec-label">Formato</div><div class="mspec-val">A5 · 148×210mm</div></div>
+        <div class="mspec"><div class="mspec-label">Arquivo</div><div class="mspec-val">PSD + Fontes</div></div>
+        <div class="mspec"><div class="mspec-label">Camadas</div><div class="mspec-val">100% editável</div></div>
+        <div class="mspec"><div class="mspec-label">Resolução</div><div class="mspec-val">300 DPI CMYK</div></div>
+      </div>
+      <button class="modal-dl" id="mDlBtn" onclick="doDownload()"></button>
+      <div class="modal-secondary">
+        <button class="modal-sec-btn" onclick="addFav()">&#x2665; Favoritar</button>
+        <button class="modal-sec-btn" onclick="share()">&#x21AA; Compartilhar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay" onclick="closeOverlay(event,'authOverlay')">
+  <div class="auth-box">
+    <div class="auth-logo">FLYERSTORE</div>
+    <div class="auth-tabs">
+      <button class="atab on" id="atab0" onclick="swAuth(0)">Entrar</button>
+      <button class="atab" id="atab1" onclick="swAuth(1)">Cadastrar</button>
+    </div>
+    <form class="aform on" id="af0" onsubmit="return false">
+      <label>E-mail</label>
+      <input type="email" placeholder="seu@email.com">
+      <label>Senha</label>
+      <input type="password" placeholder="••••••••">
+      <button class="aform-submit" onclick="doAuth('login')">Entrar na conta</button>
+      <div class="aform-foot"><a>Esqueci minha senha</a></div>
+    </form>
+    <form class="aform" id="af1" onsubmit="return false">
+      <label>Nome completo</label>
+      <input type="text" placeholder="Seu nome">
+      <label>E-mail</label>
+      <input type="email" placeholder="seu@email.com">
+      <label>Senha</label>
+      <input type="password" placeholder="Mínimo 8 caracteres">
+      <label>Confirmar senha</label>
+      <input type="password" placeholder="Repita a senha">
+      <button class="aform-submit" onclick="doAuth('reg')">Criar conta grátis</button>
+      <div class="aform-foot">Ao cadastrar você concorda com os <a>Termos de Uso</a> e <a>Política de Privacidade</a></div>
+    </form>
+  </div>
+</div>
+
+<script>
+// ===================== DATA =====================
+// PARA ADICIONAR SEUS FLYERS REAIS:
+// 1. Coloque as imagens na pasta /images/
+// 2. Substitua o campo "bg" por "img: 'images/nome.jpg'"
+// 3. Troque o link da Hotmart no campo "buyUrl"
+const FLYERS = [
+  {id:1, name:'Night Fever', cat:'festa', price:'R$12', free:false, desc:'Template premium para festas noturnas. Fundo escuro com efeitos de luz neon, camadas organizadas e tipografia impactante. 100% editável no Photoshop.', bg:'#1a0033', buyUrl:'#'},
+  {id:2, name:'Boteco do Zé', cat:'bar', price:'GRÁTIS', free:true, desc:'Flyer estilo rústico para bares e botecos. Inclui espaço para cardápio, preços e horários de funcionamento.', bg:'#1a0d00', buyUrl:'#'},
+  {id:3, name:'Gospel Praise', cat:'gospel', price:'R$8', free:false, desc:'Arte elegante para eventos evangélicos, cultos e louvores. Tons sóbrios com detalhes dourados, transmite fé e seriedade.', bg:'#100e00', buyUrl:'#'},
+  {id:4, name:'Funk do Mês', cat:'festa', price:'R$10', free:false, desc:'Flyer vibrante para baile funk. Cores fortes, tipografia agressiva e espaço para DJs e atrações.', bg:'#1a0000', buyUrl:'#'},
+  {id:5, name:'Rock Show', cat:'show', price:'R$15', free:false, desc:'Design raw e agressivo para shows de rock e metal. Texturas metálicas, tipografia rasgada e muita atitude.', bg:'#0a0a0a', buyUrl:'#'},
+  {id:6, name:'Promoção Lanche', cat:'promo', price:'R$9', free:false, desc:'Template chamativo para promoções de lanchonetes, hamburguerias e food trucks. Cores quentes e apetitosas.', bg:'#1a0800', buyUrl:'#'},
+  {id:7, name:'Pagode & Samba', cat:'festa', price:'GRÁTIS', free:true, desc:'Flyer colorido e alegre para festas de pagode e samba. Inclui moldura decorativa e espaço para atrações.', bg:'#001a0d', buyUrl:'#'},
+  {id:8, name:'DJ Night', cat:'show', price:'R$18', free:false, desc:'Visual futurista e tecnológico para festas com DJ. Linhas de luz e efeitos eletrônicos que transmitem energia.', bg:'#00001a', buyUrl:'#'},
+  {id:9, name:'Reggae Roots', cat:'festa', price:'R$11', free:false, desc:'Estilo roots e rastafári para festas de reggae. Cores características e tipografia Jamaica.', bg:'#001400', buyUrl:'#'},
+  {id:10, name:'Sertanejo', cat:'show', price:'R$10', free:false, desc:'Arte country para shows sertanejos universitários. Ambiente de rodeio com sofisticação moderna.', bg:'#1a1000', buyUrl:'#'},
+  {id:11, name:'Aniversário VIP', cat:'festa', price:'GRÁTIS', free:true, desc:'Convite de aniversário estilo balada. Fundo escuro com detalhes dourados e espaço para foto do aniversariante.', bg:'#1a1500', buyUrl:'#'},
+  {id:12, name:'Happy Hour', cat:'bar', price:'R$8', free:false, desc:'Promoção de happy hour para bares e restaurantes. Copos, cervejas e preços promocionais em destaque.', bg:'#0d0800', buyUrl:'#'},
+  {id:13, name:'Forró Pé de Serra', cat:'festa', price:'R$9', free:false, desc:'Flyer nordestino para festas de forró. Cores vibrantes, acordeon e sanfona em destaque.', bg:'#1a0a00', buyUrl:'#'},
+  {id:14, name:'Culto de Jovens', cat:'gospel', price:'GRÁTIS', free:true, desc:'Arte moderna e jovem para cultos e encontros da juventude. Visual clean e contemporâneo.', bg:'#050a14', buyUrl:'#'},
+];
+
+let currentCard = null;
+
+// ===================== BUILD UI =====================
+function buildHeroBg() {
+  const bg = document.getElementById('heroBg');
+  const panels = ['NIGHT','FEVER','SHOW','BAR','FUNK','SAMBA'];
+  const colors = ['#1a0033','#1a0000','#0a0a0a','#1a0d00','#001a0d','#00001a'];
+  bg.innerHTML = panels.map((p,i)=>`<div class="hero-panel" style="background:${colors[i]}">${p}</div>`).join('');
+}
+
+function makeCard(f) {
+  const d = document.createElement('div');
+  d.className = 'card';
+  d.innerHTML = `
+    <div class="card-thumb">
+      <div class="card-art" style="background:${f.bg}">${f.name}</div>
+      <span class="card-pill ${f.free?'free':'psd'}">${f.free?'FREE':'PSD'}</span>
+    </div>
+    <div class="card-info-hover">
+      <div class="card-hname">${f.name}</div>
+      <div class="card-hcat">${f.cat}</div>
+      <div class="card-hprice ${f.free?'free':'paid'}">${f.price}</div>
+      <div class="card-hbtns">
+        <button class="chbtn ${f.free?'free-dl':'dl'}" title="Baixar" onclick="event.stopPropagation();openCard(${f.id})">&#x25BC;</button>
+        <button class="chbtn" title="Ver mais" onclick="event.stopPropagation();openCard(${f.id})">i</button>
+        <button class="chbtn" title="Favoritar" onclick="event.stopPropagation();addFav()">&#x2665;</button>
+      </div>
+    </div>`;
+  d.addEventListener('click', ()=>openCard(f.id));
+  return d;
+}
+
+function fillTrack(id, items) {
+  const t = document.getElementById(id);
+  if(!t) return;
+  t.innerHTML = '';
+  items.forEach(f => t.appendChild(makeCard(f)));
+}
+
+function buildPromoMinis() {
+  const c = document.getElementById('pbMinis');
+  if(!c) return;
+  c.innerHTML = '';
+  FLYERS.slice(0,4).forEach(f=>{
+    const d = document.createElement('div');
+    d.className = 'pb-mini';
+    d.style.background = f.bg;
+    d.textContent = f.name.split(' ')[0];
+    c.appendChild(d);
+  });
+}
+
+function init() {
+  buildHeroBg();
+  buildPromoMinis();
+  fillTrack('trackLatest', FLYERS.slice(0,8));
+  fillTrack('trackFestas', FLYERS.filter(f=>f.cat==='festa'));
+  fillTrack('trackFree',   FLYERS.filter(f=>f.free));
+  fillTrack('trackShows',  FLYERS.filter(f=>f.cat==='show'));
+  fillTrack('trackBars',   FLYERS.filter(f=>f.cat==='bar'));
+}
+
+init();
+
+// ===================== INTERACTIONS =====================
+function filterSection(cat) {
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  event && event.target && event.target.classList.add('active');
+  if(cat==='all') { init(); return; }
+  const items = cat==='free' ? FLYERS.filter(f=>f.free) : FLYERS.filter(f=>f.cat===cat);
+  fillTrack('trackLatest', items);
+  fillTrack('trackFestas', []);
+  fillTrack('trackFree',   []);
+  fillTrack('trackShows',  []);
+  fillTrack('trackBars',   []);
+  document.getElementById('rowLatest').querySelector('.row-title').textContent = cat==='free'?'Gratuitos':cat.charAt(0).toUpperCase()+cat.slice(1);
+}
+
+function showAll() { filterSection('all'); }
+
+function openCard(id) {
+  currentCard = FLYERS.find(f=>f.id===id);
+  if(!currentCard) return;
+  document.getElementById('mTitle').textContent = currentCard.name;
+  document.getElementById('mDesc').textContent = currentCard.desc;
+  document.getElementById('mCat').textContent = currentCard.cat.toUpperCase();
+  document.getElementById('mArt').textContent = currentCard.name;
+  document.getElementById('mHero').style.background = currentCard.bg;
+  const mp = document.getElementById('mPrice');
+  mp.textContent = currentCard.price;
+  mp.className = 'modal-big-price ' + (currentCard.free?'free':'paid');
+  const btn = document.getElementById('mDlBtn');
+  if(currentCard.free) {
+    btn.textContent = '&#x25BC; BAIXAR GRÁTIS — PSD';
+    btn.innerHTML = '&#x25BC; BAIXAR GRÁTIS — PSD';
+    btn.className = 'modal-dl free-dl';
+  } else {
+    btn.innerHTML = '&#x25BC; BAIXAR AGORA — ' + currentCard.price;
+    btn.className = 'modal-dl';
+  }
+  document.getElementById('cardOverlay').classList.add('open');
+}
+
+function doDownload() {
+  document.getElementById('cardOverlay').classList.remove('open');
+  if(currentCard && currentCard.free) {
+    // PARA CONECTAR COM HOTMART: substitua o '#' pelo link de download
+    // window.open(currentCard.buyUrl, '_blank');
+    notify('Download iniciado! Arquivo PSD pronto.','ok');
+  } else {
+    openAuth('login');
+    notify('Faça login para baixar este flyer.');
+  }
+}
+
+function addFav() { notify('Adicionado aos favoritos!','ok'); }
+function share() { notify('Link copiado para a área de transferência!','ok'); }
+
+function openAuth(tab) {
+  document.getElementById('authOverlay').classList.add('open');
+  swAuth(tab==='reg'?1:0);
+}
+
+function swAuth(i) {
+  document.querySelectorAll('.atab').forEach((t,j)=>t.classList.toggle('on',j===i));
+  document.getElementById('af0').classList.toggle('on',i===0);
+  document.getElementById('af1').classList.toggle('on',i===1);
+}
+
+function doAuth(type) {
+  document.getElementById('authOverlay').classList.remove('open');
+  notify(type==='login'?'Login realizado com sucesso!':'Conta criada! Bem-vindo(a) ao FlyerStore!','ok');
+}
+
+function closeOverlay(e, id) {
+  if(e.target === document.getElementById(id)) document.getElementById(id).classList.remove('open');
+}
+
+// ===================== NOTIFY =====================
+let notifTimer;
+function notify(msg, type='') {
+  const n = document.getElementById('notif');
+  n.textContent = msg;
+  n.className = 'notif show ' + (type==='ok'?'ok':'err');
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(()=>n.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
